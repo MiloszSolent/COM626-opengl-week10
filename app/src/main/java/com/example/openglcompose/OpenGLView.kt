@@ -13,9 +13,6 @@ import java.io.IOException
 import java.nio.FloatBuffer
 
 class OpenGLView(ctx: Context) : GLSurfaceView(ctx), GLSurfaceView.Renderer {
-    // Make the renderer an attribute of the OpenGLView so we can access
-    // it from outside the OpenGLView
-
     init {
         setEGLContextClientVersion(2)
         setRenderer(this)
@@ -90,7 +87,9 @@ class OpenGLView(ctx: Context) : GLSurfaceView(ctx), GLSurfaceView.Renderer {
 
 
         // Render each primitive (TODO)
-
+        primitives.forEach {
+            it.render(gpu, refAVertex, refUColour)
+        }
     }
 
 

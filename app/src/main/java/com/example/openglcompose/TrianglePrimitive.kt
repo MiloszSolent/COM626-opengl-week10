@@ -5,9 +5,9 @@ import java.nio.FloatBuffer
 import java.nio.ShortBuffer
 
 class TrianglePrimitive(vtx: XYZ, colour: FloatArray) : Primitive(vtx,colour){
-
     override val buffer: FloatBuffer
     override val indexBuffer: ShortBuffer
+
     init {
         val (x,y,z) = vtx
 
